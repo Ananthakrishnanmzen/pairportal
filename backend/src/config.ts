@@ -21,7 +21,7 @@ function parseCorsOrigins(raw: string | undefined): string[] | '*' {
   }
   return raw
     .split(',')
-    .map((origin) => origin.trim())
+    .map((origin) => origin.trim().replace(/\/+$/, ''))
     .filter(Boolean);
 }
 

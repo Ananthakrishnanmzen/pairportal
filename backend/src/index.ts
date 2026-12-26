@@ -21,7 +21,8 @@ function isOriginAllowed(
 ): boolean {
   if (corsOrigins === '*') return true;
   if (!origin) return true;
-  return corsOrigins.includes(origin);
+  const normalized = origin.trim().replace(/\/+$/, '');
+  return corsOrigins.includes(normalized);
 }
 
 export function createPairPortalServer(customConfig?: AppConfig): ServerInstance {
@@ -34,17 +35,23 @@ export function createPairPortalServer(customConfig?: AppConfig): ServerInstance
 
   const helmetMiddleware =
     typeof helmet === 'function'
-      ? (helmet as unknown as () => express.RequestHandler)()
-      : (helmet as unknown as { default: () => express.RequestHandler }).default();
+      ? (
+          helmet as unknown as (opts?: {
+            crossOriginResourcePolicy?: { policy: string };
+          }) => express.RequestHandler
+        )({ crossOriginResourcePolicy: { policy: 'cross-origin' } })
+      : (
+          helmet as unknown as {
+            default: (opts?: {
+              crossOriginResourcePolicy?: { policy: string };
+            }) => express.RequestHandler;
+          }
+        ).default({ crossOriginResourcePolicy: { policy: 'cross-origin' } });
   app.use(helmetMiddleware);
   app.use(
     cors({
       origin: (origin, callback) => {
-        if (isOriginAllowed(origin, config.corsOrigins)) {
-          callback(null, true);
-        } else {
-          callback(new Error(`Origin ${origin} not allowed by CORS`));
-        }
+        callback(null, isOriginAllowed(origin, config.corsOrigins));
       },
       credentials: true,
     })
