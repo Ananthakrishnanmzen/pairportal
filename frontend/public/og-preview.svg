@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#0D2144" />
+  <circle cx="600" cy="540" r="460" stroke="#009BE0" stroke-opacity="0.16" stroke-width="2" />
+  <circle cx="600" cy="540" r="330" stroke="#009BE0" stroke-opacity="0.24" stroke-width="2" />
+  <circle cx="600" cy="540" r="200" stroke="#009BE0" stroke-opacity="0.38" stroke-width="2" />
+  <!-- Enteportal emblem -->
+  <g transform="translate(536, 90) scale(2)">
+    <circle cx="38" cy="20" r="8.5" fill="#FFFFFF" />
+    <path d="M27 32C27 30.3431 28.3431 29 30 29H46C47.6569 29 49 30.3431 49 32V37C49 44.5 44.2 50.8 38 53C31.8 50.8 27 44.5 27 37V32Z" fill="#FFFFFF" />
+    <circle cx="26" cy="20" r="9" fill="#009BE0" />
+    <path d="M14 32C14 30.3431 15.3431 29 17 29H35C36.6569 29 38 30.3431 38 32V37.5C38 45.2 33 51.6 26 54C19 51.6 14 45.2 14 37.5V32Z" fill="#009BE0" />
+  </g>
+  <text x="600" y="295" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="72" font-weight="700">PairPortal</text>
+  <text x="600" y="348" text-anchor="middle" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="28">by Enteportal.com — Makes You Stronger</text>
+  <rect x="470" y="388" width="260" height="44" rx="22" fill="#0B0F17" stroke="#009BE0" stroke-opacity="0.55" stroke-width="1.5" />
+  <text x="600" y="417" text-anchor="middle" fill="#009BE0" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="600">End-to-End Encrypted WebRTC</text>
+</svg>
