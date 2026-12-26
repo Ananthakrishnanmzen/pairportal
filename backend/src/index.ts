@@ -32,7 +32,11 @@ export function createPairPortalServer(customConfig?: AppConfig): ServerInstance
     app.set('trust proxy', 1);
   }
 
-  app.use(helmet());
+  const helmetMiddleware =
+    typeof helmet === 'function'
+      ? (helmet as unknown as () => express.RequestHandler)()
+      : (helmet as unknown as { default: () => express.RequestHandler }).default();
+  app.use(helmetMiddleware);
   app.use(
     cors({
       origin: (origin, callback) => {
