@@ -37,7 +37,7 @@ export function PeerConstellation() {
           </p>
         </div>
       ) : (
-        <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
+        <div className="flex flex-wrap items-center justify-center gap-x-12 gap-y-10">
           {peers.map((peer) => (
             <PeerBubble key={peer.id} peer={peer} />
           ))}
